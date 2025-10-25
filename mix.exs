@@ -4,10 +4,10 @@ defmodule ChatApi.MixProject do
   def project do
     [
       app: :chat_api,
-      version: "0.1.0",
-      elixir: "~> 1.10",
+      version: "0.2.0",
+      elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
-      compilers: [:phoenix, :gettext] ++ Mix.compilers() ++ [:phoenix_swagger],
+      compilers: [:phoenix] ++ Mix.compilers(),
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
       deps: deps(),
@@ -39,53 +39,75 @@ defmodule ChatApi.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:credo, "~> 1.4", only: [:dev, :test], runtime: false},
-      {:dialyxir, "~> 1.0", only: [:dev], runtime: false},
-      {:ex_machina, "~> 2.4", only: [:test]},
-      {:mock, "~> 0.3.0", only: :test},
+      # Development & Testing
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
+      {:dialyxir, "~> 1.4", only: [:dev], runtime: false},
+      {:ex_machina, "~> 2.8", only: [:test]},
+      {:mock, "~> 0.3.8", only: :test},
+      {:mix_test_watch, "~> 1.2", only: :dev, runtime: false},
+
+      # Phoenix Framework
+      {:phoenix, "~> 1.7.18"},
+      {:phoenix_ecto, "~> 4.6"},
+      {:phoenix_live_dashboard, "~> 0.8"},
+      {:phoenix_view, "~> 2.0"},
+      {:plug_cowboy, "~> 2.7"},
+      
+      # Database
+      {:ecto_sql, "~> 3.12"},
+      {:postgrex, "~> 0.19"},
+      {:scrivener_ecto, "~> 2.7"},
+      {:paginator, "~> 1.2"},
+      
+      # Authentication & Authorization
+      {:pow, "~> 1.0.39"},
+      {:pow_postgres_store, "~> 1.0.0"},
+      {:joken, "~> 2.6"},
+      {:oauth2, "~> 2.1"},
+      
+      # HTTP & API
+      {:tesla, "~> 1.12"},
+      {:hackney, "~> 1.20"},
+      {:jason, "~> 1.4"},
+      {:corsica, "~> 2.1"},
+      
+      # Email
+      {:swoosh, "~> 1.16"},
+      {:gen_smtp, "~> 1.2"},
+      {:mail, "~> 0.3"},
+      
+      # AWS Services
+      {:ex_aws, "~> 2.5"},
+      {:ex_aws_s3, "~> 2.5"},
+      {:ex_aws_lambda, "~> 2.3"},
+      {:ex_aws_ses, "~> 2.5"},
+      
+      # Integrations
+      {:stripity_stripe, "~> 3.2"},
+      {:google_api_gmail, "~> 0.50"},
       {:customerio, "~> 0.2"},
-      {:ex_aws, "~> 2.1"},
-      {:ex_aws_s3, "~> 2.0"},
-      {:ex_aws_lambda, "~> 2.0"},
-      {:ex_aws_ses, "~> 2.0"},
-      {:swoosh, "~> 1.0"},
-      {:gen_smtp, "~> 0.13"},
-      {:phoenix, "~> 1.5.5"},
-      {:phoenix_ecto, "~> 4.1"},
-      {:ecto_sql, "~> 3.4"},
-      {:postgrex, ">= 0.0.0"},
-      {:phoenix_live_dashboard, "~> 0.2.0"},
-      {:telemetry_metrics, "~> 0.4"},
-      {:telemetry_poller, "~> 0.4"},
-      {:gettext, "~> 0.11"},
-      {:tesla, "~> 1.3"},
-      {:hackney, "~> 1.17"},
-      {:jason, "~> 1.0"},
-      {:joken, "~> 2.0"},
-      {:plug_cowboy, "~> 2.0"},
-      {:corsica, "~> 1.0"},
-      {:pow, "~> 1.0.18"},
-      {:stripity_stripe, "~> 2.0"},
-      {:oban, "~> 2.1.0"},
-      {:sentry, "8.0.0"},
-      {:google_api_gmail, "~> 0.13"},
-      {:oauth2, "~> 0.9"},
-      {:mail, "~> 0.2"},
-      {:phoenix_swagger, "~> 0.8"},
-      {:uuid, "~> 1.1"},
-      {:ex_json_schema, "~> 0.5"},
-      {:pow_postgres_store, "~> 1.0.0-rc2"},
-      {:tzdata, "~> 1.0.5"},
-      {:scrivener_ecto, "~> 2.0"},
-      {:floki, "~> 0.30.0"},
-      {:paginator, "~> 1.0.3"},
-      {:phoenix_pubsub_redis, "~> 3.0.0"},
-      {:appsignal_phoenix, "~> 2.0.0"},
-      {:earmark, "~> 1.4.15"},
-      {:sweet_xml, "~> 0.7.1"},
-      # TODO: just copy code over?
       {:exponent_server_sdk, "~> 0.2.0"},
-      {:mix_test_watch, "~> 1.0", only: :dev, runtime: false}
+      
+      # Background Jobs
+      {:oban, "~> 2.18"},
+      
+      # Monitoring & Error Tracking
+      {:sentry, "~> 10.9"},
+      {:appsignal_phoenix, "~> 2.3"},
+      {:telemetry_metrics, "~> 1.0"},
+      {:telemetry_poller, "~> 1.1"},
+      
+      # Utilities
+      {:gettext, "~> 0.26"},
+      {:uuid, "~> 1.1"},
+      {:tzdata, "~> 1.1"},
+      {:earmark, "~> 1.4"},
+      {:floki, "~> 0.36"},
+      {:sweet_xml, "~> 0.7"},
+      {:ex_json_schema, "~> 0.10"},
+      
+      # PubSub
+      {:phoenix_pubsub_redis, "~> 3.0"}
     ]
   end
 
@@ -104,3 +126,4 @@ defmodule ChatApi.MixProject do
     ]
   end
 end
+
